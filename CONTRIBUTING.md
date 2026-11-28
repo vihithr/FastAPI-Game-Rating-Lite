@@ -21,7 +21,7 @@
 
 ```bash
 git clone https://github.com/<owner>/FastAPI-Game-Rating-Lite.git
-cd FastAPI-Game-Rating-Lite/vote_site
+cd FastAPI-Game-Rating-Lite
 ```
 
 2. 创建虚拟环境并安装依赖：

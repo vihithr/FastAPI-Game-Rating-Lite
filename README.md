@@ -208,7 +208,7 @@ sudo systemctl stop stg_website.service
 完全卸载（包含数据目录，执行前请备份数据库）：
 
 ```bash
-cd /opt/stg_website || cd /path/to/vote_site
+cd /opt/stg_website || cd /path/to/FastAPI-Game-Rating-Lite
 sudo ./deploy.sh uninstall
 ```
 

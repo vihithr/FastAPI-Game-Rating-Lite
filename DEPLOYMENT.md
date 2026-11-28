@@ -57,13 +57,13 @@ curl -fsSL https://raw.githubusercontent.com/vihithr/FastAPI-Game-Rating-Lite/ma
 1. **在本地打包并上传**
 
    ```bash
-   # 在本地打包（排除不必要的文件）
+   # 在仓库根目录的上一级目录打包（保留仓库目录名作为压缩包内的一级目录，排除不必要的文件）
    tar --exclude='.git' --exclude='__pycache__' --exclude='*.pyc' \
        --exclude='venv' --exclude='*.db' \
-       -czf vote_site.tar.gz vote_site/
+       -czf stg_website.tar.gz FastAPI-Game-Rating-Lite/
    
    # 上传到服务器
-   scp vote_site.tar.gz user@your-server:/tmp/
+   scp stg_website.tar.gz user@your-server:/tmp/
    ```
 
 2. **在服务器上解压并运行部署脚本**
@@ -71,8 +71,8 @@ curl -fsSL https://raw.githubusercontent.com/vihithr/FastAPI-Game-Rating-Lite/ma
    ```bash
    ssh user@your-server
    cd /tmp
-   tar -xzf vote_site.tar.gz
-   cd vote_site
+   tar -xzf stg_website.tar.gz
+   cd FastAPI-Game-Rating-Lite
    chmod +x deploy.sh
    sudo ./deploy.sh install --from-local
    ```
@@ -80,7 +80,7 @@ curl -fsSL https://raw.githubusercontent.com/vihithr/FastAPI-Game-Rating-Lite/ma
    或者直接使用压缩包作为代码源：
 
    ```bash
-   sudo ./deploy.sh install --from-archive /tmp/vote_site.tar.gz --ip
+   sudo ./deploy.sh install --from-archive /tmp/stg_website.tar.gz --ip
    ```
 
    无论使用哪种方式，部署脚本都会自动完成：
@@ -144,8 +144,8 @@ sudo chown stg_website:stg_website /opt/stg_website
 ### 4. 复制项目文件
 
 ```bash
-# 复制整个vote_site目录内容到安装目录
-sudo cp -r vote_site/* /opt/stg_website/
+# 复制整个项目目录内容到安装目录
+sudo cp -r FastAPI-Game-Rating-Lite/* /opt/stg_website/
 
 # 设置所有权
 sudo chown -R stg_website:stg_website /opt/stg_website

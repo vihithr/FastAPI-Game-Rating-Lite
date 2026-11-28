@@ -57,20 +57,20 @@
 ```bash
 tar --exclude='.git' --exclude='__pycache__' --exclude='*.pyc' \
     --exclude='venv' --exclude='*.db' \
-    -czf vote_site.tar.gz vote_site/
+    -czf stg_website.tar.gz FastAPI-Game-Rating-Lite/
 ```
 
 ### 步骤 2: 上传到服务器
 ```bash
-scp vote_site.tar.gz user@server:/tmp/
+scp stg_website.tar.gz user@server:/tmp/
 ```
 
 ### 步骤 3: 解压并部署
 ```bash
 ssh user@server
 cd /tmp
-tar -xzf vote_site.tar.gz
-cd vote_site
+tar -xzf stg_website.tar.gz
+cd FastAPI-Game-Rating-Lite
 sudo ./deploy.sh
 ```
 
@@ -108,7 +108,7 @@ sudo ./deploy.sh
 **是的，当前环境已经完全支持一键部署！**
 
 只需要：
-1. 打包 `vote_site` 目录
+1. 打包 `FastAPI-Game-Rating-Lite` 目录
 2. 上传到服务器
 3. 运行 `sudo ./deploy.sh`
 
